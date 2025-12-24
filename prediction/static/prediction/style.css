@@ -1,0 +1,108 @@
+/* General page styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0 30px 30px 30px;
+    background-color: #f4f6fb;
+
+    /* Center everything on the page */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Main container bar */
+h1 {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    margin: 0;
+    text-align: center;       /* center title text */
+    width: 100%;              /* full width background bar */
+}
+
+/* Nav bar */
+nav {
+    background-color: #ecf0f1;
+    padding: 10px 30px;
+    border-bottom: 1px solid #ccc;
+    width: 100%;              /* full width bar */
+    text-align: center;       /* center nav links */
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Page content headings */
+h2 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    text-align: center;       /* center headings */
+}
+
+/* Form styling */
+form {
+    max-width: 400px;
+    width: 100%;              /* full width until max */
+    padding: 20px;
+    background-color: white;
+    border-radius: 6px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    margin: 15px auto;        /* center the form */
+}
+
+/* Labels */
+label {
+    display: inline-block;
+    width: 140px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 200px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #bdc3c7;
+}
+
+/* Buttons */
+button,
+input[type="submit"] {
+    margin-top: 10px;
+    padding: 8px 18px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+/* Prediction result box */
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-left: 5px solid #3498db;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;       /* center result box */
+}

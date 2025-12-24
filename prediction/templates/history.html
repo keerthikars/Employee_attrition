@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Prediction History</h2>
+
+{% if records %}
+  <table border="0" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; background:white; box-shadow:0 0 8px rgba(0,0,0,0.1);">
+    <thead>
+      <tr style="background:#ecf0f1;">
+        <th>Date/Time</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Department</th>
+        <th>Job Role</th>
+        <th>Years at Company</th>
+        <th>Income</th>
+        <th>OverTime</th>
+        <th>Risk</th>
+        <th>Probability (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+        <td>{{ r.age }}</td>
+        <td>{{ r.gender }}</td>
+        <td>{{ r.department }}</td>
+        <td>{{ r.job_role }}</td>
+        <td>{{ r.years_at_company }}</td>
+        <td>{{ r.income }}</td>
+        <td>{{ r.overtime }}</td>
+        <td>{{ r.risk_label }}</td>
+        <td>{{ r.probability }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No predictions made yet.</p>
+{% endif %}
+
+{% endblock %}

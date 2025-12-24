@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Employee Attrition Prediction</h2>
+
+<form method="post">
+  {% csrf_token %}
+
+  <!-- Personal -->
+  <label>Age:</label>
+  <input type="number" name="age" min="18" max="60" required value="{{ prefill_age }}">
+  <br><br>
+
+  <label>Gender:</label>
+  <select name="gender" required>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select><br><br>
+
+  <!-- Job Information -->
+  <label>Department:</label>
+  <select name="department" required>
+    <option>Sales</option>
+    <option>Research & Development</option>
+    <option>Human Resources</option>
+  </select><br><br>
+
+  <label>Job Role:</label>
+  <select name="job_role" required>
+    <option>Sales Executive</option>
+    <option>Research Scientist</option>
+    <option>Laboratory Technician</option>
+    <option>Manager</option>
+    <option>Manufacturing Director</option>
+  </select><br><br>
+
+  <label>Years at Company:</label>
+  <input type="number" name="years_at_company" min="0" max="40" required><br><br>
+
+  <label>Years in Current Role:</label>
+  <input type="number" name="years_in_role" min="0" max="20" required><br><br>
+
+  <!-- Work Environment -->
+  <label>Job Satisfaction:</label>
+  <select name="job_satisfaction" required>
+    <option value="1" >1 (Low)</option>
+    <option value="2" >2 (Medium)</option>
+    <option value="3" >3 (High)
+    </option>
+    <option value="4" >4 (Very High)</option>
+  </select>
+  <br><br>
+
+  <label>Work-Life Balance:</label>
+  <select name="work_life_balance" required>
+    <option value="1">1 (Bad)</option>
+    <option value="2">2 (Good)</option>
+    <option value="3">3 (Better)</option>
+    <option value="4">4 (Best)</option>
+  </select><br><br>
+
+  <label>Environment Satisfaction:</label>
+  <select name="env_satisfaction" required>
+    <option value="1">1 (Low)</option>
+    <option value="2">2 (Medium)</option>
+    <option value="3">3 (High)</option>
+    <option value="4">4 (Very High)</option>
+  </select><br><br>
+
+  <!-- Compensation -->
+  <label>Monthly Income:</label>
+  <input type="number" name="income" min="1000" max="100000000
+  
+  
+  
+  " required value="{{ prefill_income }}">
+  <br><br>
+
+  <!-- Workload -->
+  <label>OverTime:</label>
+  <select name="overtime" required>
+    <option value="Yes" >Yes</option>
+    <option value="No" >No</option>
+  </select>
+  <br><br>
+  
+
+  <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+  <div class="result-box">
+    <h3>Result</h3>
+    <p><strong>Prediction:</strong> {{ prediction }}</p>
+
+    {% if probability %}
+      <p><strong>Probability:</strong> {{ probability }}%</p>
+    {% endif %}
+
+    {% if reason %}
+      <p><strong>Reason:</strong> {{ reason }}</p>
+    {% endif %}
+
+    {% if recommendation %}
+      <p><strong>Recommendation:</strong> {{ recommendation }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Employee Exit</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <label>Employee ID</label>
+  <input type="text" name="employee_id" required>
+  <button type="submit">Mark as Left</button>
+</form>
+
+{% for message in messages %}
+  <p>{{ message }}</p>
+{% endfor %}
+
+{% endblock %}
